@@ -1,0 +1,31 @@
+superRename — renombrador de archivos por lotes, portable
+==========================================================
+
+CÓMO USARLO
+1. Descomprime el zip en cualquier carpeta (o en un USB).
+2. Ejecuta superRename.exe. No necesita instalación.
+3. Elige una carpeta en el árbol (o arrastra archivos a la ventana).
+4. Añade reglas con «Añadir»: se aplican de arriba abajo y la vista previa
+   muestra en verde lo que cambiará y en rojo lo que daría error.
+5. Pulsa «Renombrar» (F9). Si te equivocas, «Deshacer» (Ctrl+Z).
+
+ARCHIVOS QUE CREA (junto al programa)
+- superRename.json            configuración
+- superRename.historial.json  historial para deshacer
+- superRename.log             registro de errores
+- Presets\                    conjuntos de reglas guardados
+Si la carpeta del programa no admite escritura, se guardan en
+%APPDATA%\superRename.
+
+ETIQUETAS DE LAS PLANTILLAS
+{nombre} nombre original      {actual} nombre tras las reglas anteriores
+{ext} extensión con el punto  {n} contador ({n:3} con 3 cifras)
+{carpeta} carpeta contenedora {fecha} {creado} {hoy} fechas ({fecha:yyyyMMdd})
+{exif:fecha} {exif:fabricante} {exif:modelo} {exif:software} {exif:f}
+{artista} {titulo} {album} {artistaalbum} {pista:2} {genero} {anio} {disco} {comentario}
+
+ATAJOS PRINCIPALES (se pueden cambiar en Opciones)
+F9 Renombrar · F2 Renombrar a mano · Ctrl+Z Deshacer · F5 Actualizar
+Ctrl+F Añadir archivos · Ctrl+D Añadir carpeta · Ctrl+O Opciones
+Ctrl+T / Ctrl+G Favoritos · Ctrl+P Visor · Ctrl+S Mostrar/ocultar carpetas
+Ctrl+M Copiar/mover a carpeta · Ctrl+Mayús+S Guardar etiquetas

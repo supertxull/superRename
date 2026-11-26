@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>superRename</AssemblyName>
+    <RootNamespace>SuperRename</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>superRename</Product>
+    <Description>Renombrador de archivos por lotes, portable</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- El tema Fluent de WPF (ThemeMode) aún se marca como experimental. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+
+    <!-- Publicación portable: un único .exe que no necesita instalar nada. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SatelliteResourceLanguages>es;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SuperRename.Core\SuperRename.Core.csproj" />
+  </ItemGroup>
+
+</Project>
