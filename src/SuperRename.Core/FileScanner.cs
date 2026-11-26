@@ -61,7 +61,7 @@ public static class FileScanner
                     // No se siguen enlaces/uniones para evitar bucles.
                     bool reparse = (info.Attributes & FileAttributes.ReparsePoint) != 0;
                     if (o.Subcarpetas && allowed && !reparse) subdirs.Add(info.FullName);
-                    if (!o.Carpetas && !o.Todos) continue;
+                    if (!o.Carpetas) continue; // "Todo" se refiere a atributos; las carpetas tienen su propia opción.
                 }
                 if (!allowed) continue;
                 // El filtro de nombre se aplica a los archivos; las carpetas solo pasan por "Excluir".
