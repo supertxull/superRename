@@ -126,7 +126,7 @@ public sealed class NaturalComparer : IComparer<string>
             }
             else
             {
-                int c = string.Compare(a, i, b, j, 1, Es, CompareOptions.IgnoreCase);
+                int c = string.Compare(a, i, b, j, 1, TextUtil.Es, CompareOptions.IgnoreCase);
                 if (c != 0) return c;
                 i++;
                 j++;
