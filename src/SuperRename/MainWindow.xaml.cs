@@ -53,6 +53,7 @@ public partial class MainWindow : Window
         if (S.VentanaMaximizada) WindowState = WindowState.Maximized;
 
         FileGrid.ItemsSource = Items;
+        StyleCheckColumnHeader();
         RulesList.ItemsSource = ruleRows;
         ApplyListFont();
 
@@ -133,6 +134,7 @@ public partial class MainWindow : Window
             new() { Id = "OrganizeFavorites", Label = "Organizar favoritos", DefaultGesture = "Ctrl+G", Run = OrganizeFavorites },
             new() { Id = "Viewer", Label = "Visor de imágenes", DefaultGesture = "Ctrl+P", Run = ToggleViewer },
             new() { Id = "ToggleTree", Label = "Mostrar/ocultar carpetas", DefaultGesture = "Ctrl+S", Run = ToggleTree },
+            new() { Id = "TogglePanel", Label = "Mostrar/ocultar etiquetas e imagen", DefaultGesture = "Ctrl+E", Run = TogglePanel },
             new() { Id = "CopyMove", Label = "Copiar/mover a carpeta", DefaultGesture = "Ctrl+M", Run = ShowCopyMove },
             new() { Id = "Rename", Label = "Renombrar", DefaultGesture = "F9", Run = () => _ = DoRename() },
             new() { Id = "RenameManual", Label = "Renombrar a mano", DefaultGesture = "F2", Run = RenameManual },
@@ -186,6 +188,7 @@ public partial class MainWindow : Window
         Set(MiViewer, "Viewer");
         Set(MiCopyMove, "CopyMove");
         Set(MiToggleTree, "ToggleTree");
+        Set(MiTogglePanel, "TogglePanel");
         Set(MiHelp, "Help");
         RenameButton.ToolTip = "Aplicar los cambios (" + GestureFor("Rename") + ")";
     }
@@ -337,12 +340,34 @@ public partial class MainWindow : Window
         RightSplitColumn.Width = right ? new GridLength(8) : new GridLength(0);
 
         MiAutoZero.IsChecked = S.Motor.AutoZeroFill;
+        MiToggleTree.IsChecked = S.MostrarArbol;
+        MiTogglePanel.IsChecked = S.MostrarPanelDerecho;
     }
 
     public void ApplyListFont()
     {
         try { FileGrid.FontFamily = new FontFamily(string.IsNullOrWhiteSpace(S.FuenteLista) ? "Segoe UI" : S.FuenteLista); } catch { }
         FileGrid.FontSize = Math.Clamp(S.TamanoFuente, 8, 28);
+    }
+
+    /// <summary>Cabecera de la columna de casillas sin márgenes, para que la casilla quede centrada y entera.</summary>
+    void StyleCheckColumnHeader()
+    {
+        var baseHeader = TryFindResource(typeof(DataGridColumnHeader)) as Style;
+        var hs = new Style(typeof(DataGridColumnHeader), baseHeader);
+        hs.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(0)));
+        hs.Setters.Add(new Setter(Control.HorizontalContentAlignmentProperty, HorizontalAlignment.Center));
+        hs.Setters.Add(new Setter(Control.VerticalContentAlignmentProperty, VerticalAlignment.Center));
+        CheckColumn.HeaderStyle = hs;
+    }
+
+    void TogglePanel_Click(object sender, RoutedEventArgs e) => TogglePanel();
+
+    void TogglePanel()
+    {
+        S.MostrarPanelDerecho = !S.MostrarPanelDerecho;
+        ApplyLayout();
+        UpdateSidePanels();
     }
 
     void ToggleTree()
@@ -948,6 +973,8 @@ public partial class MainWindow : Window
     {
         S.Motor.AutoZeroFill = ((MenuItem)sender).IsChecked;
         MiAutoZero.IsChecked = S.Motor.AutoZeroFill;
+        MiToggleTree.IsChecked = S.MostrarArbol;
+        MiTogglePanel.IsChecked = S.MostrarPanelDerecho;
         SchedulePreview();
     }
 

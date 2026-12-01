@@ -27,5 +27,5 @@ ETIQUETAS DE LAS PLANTILLAS
 ATAJOS PRINCIPALES (se pueden cambiar en Opciones)
 F9 Renombrar · F2 Renombrar a mano · Ctrl+Z Deshacer · F5 Actualizar
 Ctrl+F Añadir archivos · Ctrl+D Añadir carpeta · Ctrl+O Opciones
-Ctrl+T / Ctrl+G Favoritos · Ctrl+P Visor · Ctrl+S Mostrar/ocultar carpetas
+Ctrl+T / Ctrl+G Favoritos · Ctrl+P Visor · Ctrl+S Mostrar/ocultar carpetas · Ctrl+E Etiquetas e imagen
 Ctrl+M Copiar/mover a carpeta · Ctrl+Mayús+S Guardar etiquetas

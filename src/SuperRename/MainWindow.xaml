@@ -86,7 +86,8 @@
                     <MenuItem x:Name="MiLayout1" Header="Reglas a la izquierda" IsCheckable="True" Click="Layout1_Click" />
                     <MenuItem x:Name="MiLayout2" Header="Reglas debajo de la lista" IsCheckable="True" Click="Layout2_Click" />
                 </MenuItem>
-                <MenuItem x:Name="MiToggleTree" Header="Mostrar/ocultar carpetas" Click="ToggleTree_Click" />
+                <MenuItem x:Name="MiToggleTree" Header="Mostrar/ocultar carpetas" IsCheckable="True" Click="ToggleTree_Click" />
+                <MenuItem x:Name="MiTogglePanel" Header="Mostrar/ocultar etiquetas e imagen" IsCheckable="True" Click="TogglePanel_Click" />
             </MenuItem>
             <MenuItem Header="Ay_uda">
                 <MenuItem x:Name="MiHelp" Header="Guía de uso" Click="Help_Click" />
@@ -297,14 +298,15 @@
                                   SelectionChanged="FileGrid_SelectionChanged" MouseDoubleClick="FileGrid_MouseDoubleClick"
                                   PreviewKeyDown="FileGrid_PreviewKeyDown" PreviewMouseLeftButtonDown="FileGrid_PreviewMouseLeftButtonDown">
                             <DataGrid.Columns>
-                                <DataGridTemplateColumn Width="36" CanUserSort="False" CanUserResize="False">
+                                <DataGridTemplateColumn x:Name="CheckColumn" Width="44" CanUserSort="False" CanUserResize="False">
                                     <DataGridTemplateColumn.Header>
-                                        <CheckBox x:Name="CheckAll" MinWidth="0" Padding="0" Margin="2,0,0,0" IsThreeState="False"
+                                        <CheckBox x:Name="CheckAll" Width="20" Height="20" MinWidth="0" MinHeight="0" Padding="0" Margin="0"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center" IsThreeState="False"
                                                   Click="CheckAll_Click" ToolTip="Marcar o desmarcar todos (solo se renombran los marcados)" />
                                     </DataGridTemplateColumn.Header>
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox IsChecked="{Binding Marcado, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="0" Padding="0"
+                                            <CheckBox IsChecked="{Binding Marcado, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="20" Height="20" MinWidth="0" MinHeight="0" Padding="0" Margin="0"
                                                       HorizontalAlignment="Center" VerticalAlignment="Center" Focusable="False"
                                                       Click="RowCheck_Click" ToolTip="Renombrar este elemento" />
                                         </DataTemplate>
