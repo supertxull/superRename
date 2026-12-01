@@ -13,6 +13,7 @@
     <Product>superRename</Product>
     <Description>Renombrador de archivos por lotes, portable</Description>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>superRename.ico</ApplicationIcon>
     <!-- El tema Fluent de WPF (ThemeMode) aún se marca como experimental. -->
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
 
@@ -24,6 +25,11 @@
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <SatelliteResourceLanguages>es;en</SatelliteResourceLanguages>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Icono también como recurso para las ventanas -->
+    <Resource Include="superRename.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\SuperRename.Core\SuperRename.Core.csproj" />

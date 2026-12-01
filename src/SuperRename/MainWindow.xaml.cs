@@ -146,7 +146,8 @@ public partial class MainWindow : Window
             new() { Id = "Refresh", Label = "Actualizar", DefaultGesture = "F5", Run = () => _ = RefreshList() },
             new() { Id = "Execute", Label = "Ejecutar (abrir) el archivo", DefaultGesture = "Intro", Run = ExecuteSelected, TextConflict = true },
             new() { Id = "SaveTags", Label = "Guardar etiquetas", DefaultGesture = "Ctrl+Mayús+S", Run = () => _ = SaveTags() },
-            new() { Id = "AddRule", Label = "Añadir regla", DefaultGesture = "Ctrl+N", Run = ShowAddRuleMenu }
+            new() { Id = "AddRule", Label = "Añadir regla", DefaultGesture = "Ctrl+N", Run = ShowAddRuleMenu },
+            new() { Id = "Help", Label = "Ayuda", DefaultGesture = "F1", Run = () => ShowHelp() }
         };
         ApplyShortcuts();
     }
@@ -185,6 +186,7 @@ public partial class MainWindow : Window
         Set(MiViewer, "Viewer");
         Set(MiCopyMove, "CopyMove");
         Set(MiToggleTree, "ToggleTree");
+        Set(MiHelp, "Help");
         RenameButton.ToolTip = "Aplicar los cambios (" + GestureFor("Rename") + ")";
     }
 
@@ -1609,6 +1611,17 @@ public partial class MainWindow : Window
     {
         Dialogs.ShowCopyMove(this);
         UpdateStatus();
+    }
+
+    void ShowHelp(string tab = null) => new HelpWindow(this, tab).Show();
+    void Help_Click(object sender, RoutedEventArgs e) => ShowHelp();
+    void HelpTokens_Click(object sender, RoutedEventArgs e) => ShowHelp("Etiquetas de plantilla");
+    void HelpShortcuts_Click(object sender, RoutedEventArgs e) => ShowHelp("Atajos de teclado");
+
+    void OpenDataFolder_Click(object sender, RoutedEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo(App.DataFolder) { UseShellExecute = true }); }
+        catch (Exception ex) { Log(ex.Message); }
     }
 
     void About_Click(object sender, RoutedEventArgs e)

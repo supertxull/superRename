@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="superRename" Width="1280" Height="820" MinWidth="900" MinHeight="560"
-        WindowStartupLocation="CenterScreen" AllowDrop="True">
+        WindowStartupLocation="CenterScreen" AllowDrop="True" Icon="superRename.ico">
 
     <Window.Resources>
         <!-- Color del texto de cada fila según su estado -->
@@ -87,7 +87,13 @@
                     <MenuItem x:Name="MiLayout2" Header="Reglas debajo de la lista" IsCheckable="True" Click="Layout2_Click" />
                 </MenuItem>
                 <MenuItem x:Name="MiToggleTree" Header="Mostrar/ocultar carpetas" Click="ToggleTree_Click" />
+            </MenuItem>
+            <MenuItem Header="Ay_uda">
+                <MenuItem x:Name="MiHelp" Header="Guía de uso" Click="Help_Click" />
+                <MenuItem Header="Etiquetas de plantilla" Click="HelpTokens_Click" />
+                <MenuItem Header="Atajos de teclado" Click="HelpShortcuts_Click" />
                 <Separator />
+                <MenuItem Header="Abrir la carpeta de configuración" Click="OpenDataFolder_Click" />
                 <MenuItem Header="Acerca de superRename" Click="About_Click" />
             </MenuItem>
         </Menu>
