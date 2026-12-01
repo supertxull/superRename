@@ -209,7 +209,80 @@ public partial class MainWindow : Window
     void FileGrid_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         // Los atajos se gestionan en la ventana; aquí solo se evita que Intro salte de fila.
-        if (e.Key == Key.Return && Keyboard.Modifiers == ModifierKeys.None) e.Handled = true;
+        if (Keyboard.Modifiers != ModifierKeys.None) return;
+        switch (e.Key)
+        {
+            case Key.Return:
+                e.Handled = true;
+                break;
+            case Key.Escape:
+                FileGrid.UnselectAll();
+                e.Handled = true;
+                break;
+            case Key.Space:
+            {
+                // Espacio marca o desmarca los elementos resaltados.
+                var sel = FileGrid.SelectedItems.Cast<FileItem>().ToList();
+                if (sel.Count == 0) return;
+                SetMarked(sel, !sel.All(i => i.Marcado));
+                e.Handled = true;
+                break;
+            }
+        }
+    }
+
+    // ═════════════════════════ Casillas: qué se renombra ═════════════════════════
+
+    void SetMarked(IEnumerable<FileItem> items, bool value)
+    {
+        foreach (var it in items) it.Marcado = value;
+        UpdateCheckAll();
+        SchedulePreview();
+    }
+
+    void CheckAll_Click(object sender, RoutedEventArgs e)
+    {
+        bool allMarked = Items.Count > 0 && Items.All(i => i.Marcado);
+        SetMarked(Items, !allMarked);
+    }
+
+    void RowCheck_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is not FileItem it) return;
+        // Si la fila forma parte de una selección de varias, el cambio se aplica a todas.
+        var sel = FileGrid.SelectedItems.Cast<FileItem>().ToList();
+        if (sel.Count > 1 && sel.Contains(it)) SetMarked(sel, it.Marcado);
+        else { UpdateCheckAll(); SchedulePreview(); }
+    }
+
+    void MarkSelected_Click(object sender, RoutedEventArgs e)
+    {
+        var sel = FileGrid.SelectedItems.Cast<FileItem>().ToList();
+        switch ((sender as MenuItem)?.Tag as string)
+        {
+            case "on": SetMarked(sel, true); break;
+            case "off": SetMarked(sel, false); break;
+            case "only":
+                var set = new HashSet<FileItem>(sel);
+                foreach (var it in Items) it.Marcado = set.Contains(it);
+                UpdateCheckAll();
+                SchedulePreview();
+                break;
+        }
+    }
+
+    void UpdateCheckAll()
+    {
+        int marked = Items.Count(i => i.Marcado);
+        CheckAll.IsChecked = Items.Count == 0 || marked == 0 ? false : marked == Items.Count ? true : (bool?)null;
+    }
+
+    void FileGrid_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        // Clic en la zona vacía de la lista: quitar la selección.
+        var d = e.OriginalSource as DependencyObject;
+        if (FindAncestor<DataGridRow>(d) == null && FindAncestor<DataGridColumnHeader>(d) == null && FindAncestor<ScrollBar>(d) == null)
+            FileGrid.UnselectAll();
     }
 
     // ═════════════════════════ Distribución y paneles ═════════════════════════
@@ -296,7 +369,7 @@ public partial class MainWindow : Window
         busy = on;
         Busy.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
         if (text != null) StatusText.Text = text;
-        RenameButton.IsEnabled = !on && Items.Any(i => i.State == ItemState.Cambia || (S.Destino != DestinoModo.EnSuSitio && i.State != ItemState.Error));
+        RenameButton.IsEnabled = !on && Items.Any(i => i.State == ItemState.Cambia || (S.Destino != DestinoModo.EnSuSitio && i.Marcado && i.State != ItemState.Error));
         Mouse.OverrideCursor = on ? Cursors.AppStarting : null;
     }
 
@@ -317,8 +390,9 @@ public partial class MainWindow : Window
         CountChange.Text = $"{change} cambiarán";
         CountError.Text = err == 1 ? "1 error" : $"{err} errores";
         CountSame.Text = $"{same} sin cambios";
+        UpdateCheckAll();
 
-        int target = S.Destino == DestinoModo.EnSuSitio ? change : change + same;
+        int target = S.Destino == DestinoModo.EnSuSitio ? change : Items.Count(i => i.Marcado && i.State != ItemState.Error);
         string verb = S.Destino switch { DestinoModo.Copiar => "Copiar", DestinoModo.Mover => "Mover", _ => "Renombrar" };
         RenameButton.Content = target == 0 ? verb : $"{verb} {target} {(target == 1 ? "elemento" : "elementos")}";
         RenameButton.IsEnabled = !busy && target > 0;
@@ -334,9 +408,10 @@ public partial class MainWindow : Window
                 DestinoModo.Mover => "mover a " + S.CarpetaDestino,
                 _ => "renombrar en el sitio"
             };
+            int marked = Items.Count(i => i.Marcado);
             StatusText.Text = total == 0
                 ? "Arrastra archivos o carpetas a la ventana, o elige una carpeta."
-                : $"{sel} seleccionados · Destino: {dest}" + (currentFolder != null ? " · " + currentFolder : "");
+                : $"{marked} de {total} marcados · {sel} resaltados · Destino: {dest}" + (currentFolder != null ? " · " + currentFolder : "");
         }
     }
 
@@ -1154,7 +1229,7 @@ public partial class MainWindow : Window
         var mode = S.Destino;
         bool copyMove = mode != DestinoModo.EnSuSitio;
         var targets = copyMove
-            ? Items.Where(i => i.State != ItemState.Error).ToList()
+            ? Items.Where(i => i.Marcado && i.State != ItemState.Error).ToList()
             : Items.Where(i => i.State == ItemState.Cambia).ToList();
         if (targets.Count == 0)
         {

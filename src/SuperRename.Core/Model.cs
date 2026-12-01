@@ -31,6 +31,11 @@ public sealed class FileItem : INotifyPropertyChanged
         }
     }
 
+    bool _marcado = true;
+
+    /// <summary>Casilla de la lista: solo los elementos marcados se renombran.</summary>
+    public bool Marcado { get => _marcado; set { if (_marcado != value) { _marcado = value; OnChanged(); } } }
+
     public bool IsFolder { get; set; }
     public long Size { get; set; }
     public DateTime Modified { get; set; }

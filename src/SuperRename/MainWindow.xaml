@@ -19,6 +19,9 @@
                 <DataTrigger Binding="{Binding State}" Value="Error">
                     <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
                 </DataTrigger>
+                <DataTrigger Binding="{Binding Marcado}" Value="False">
+                    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+                </DataTrigger>
             </Style.Triggers>
         </Style>
         <Style x:Key="NewNameText" TargetType="TextBlock" BasedOn="{StaticResource CellText}">
@@ -286,8 +289,21 @@
                                   VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
                                   CanUserSortColumns="True" Sorting="FileGrid_Sorting"
                                   SelectionChanged="FileGrid_SelectionChanged" MouseDoubleClick="FileGrid_MouseDoubleClick"
-                                  PreviewKeyDown="FileGrid_PreviewKeyDown">
+                                  PreviewKeyDown="FileGrid_PreviewKeyDown" PreviewMouseLeftButtonDown="FileGrid_PreviewMouseLeftButtonDown">
                             <DataGrid.Columns>
+                                <DataGridTemplateColumn Width="36" CanUserSort="False" CanUserResize="False">
+                                    <DataGridTemplateColumn.Header>
+                                        <CheckBox x:Name="CheckAll" MinWidth="0" Padding="0" Margin="2,0,0,0" IsThreeState="False"
+                                                  Click="CheckAll_Click" ToolTip="Marcar o desmarcar todos (solo se renombran los marcados)" />
+                                    </DataGridTemplateColumn.Header>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding Marcado, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="0" Padding="0"
+                                                      HorizontalAlignment="Center" VerticalAlignment="Center" Focusable="False"
+                                                      Click="RowCheck_Click" ToolTip="Renombrar este elemento" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
                                 <DataGridTemplateColumn Width="30" CanUserSort="False" CanUserResize="False">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
@@ -319,6 +335,10 @@
                                 <ContextMenu x:Name="GridMenu" Opened="GridMenu_Opened">
                                     <MenuItem Header="Seleccionar todo" Click="SelectAll_Click" InputGestureText="Ctrl+A" />
                                     <MenuItem Header="Abrir carpeta contenedora" Click="OpenContaining_Click" />
+                                    <Separator />
+                                    <MenuItem Header="Marcar los seleccionados" Click="MarkSelected_Click" Tag="on" InputGestureText="Espacio" />
+                                    <MenuItem Header="Desmarcar los seleccionados" Click="MarkSelected_Click" Tag="off" />
+                                    <MenuItem Header="Marcar solo los seleccionados" Click="MarkSelected_Click" Tag="only" />
                                     <Separator />
                                     <MenuItem x:Name="CmNatural" Header="Orden natural" IsCheckable="True" Click="Natural_Click" />
                                     <MenuItem x:Name="CmAutoZero" Header="Auto Zero Fill (contador)" IsCheckable="True" Click="AutoZero_Click" />

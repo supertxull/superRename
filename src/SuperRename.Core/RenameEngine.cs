@@ -31,6 +31,12 @@ public static class RenameEngine
         for (int i = 0; i < items.Count; i++)
         {
             var it = items[i];
+            if (!it.Marcado)
+            {
+                it.NewName = it.Name;
+                it.State = ItemState.SinCambios;
+                continue;
+            }
             try
             {
                 it.NewName = Compute(it, i, active, options, counters);
@@ -342,6 +348,13 @@ public static class RenameEngine
         foreach (var it in items)
         {
             if (it.State == ItemState.Error) continue;
+            if (!it.Marcado)
+            {
+                // No se renombra, pero su nombre sigue ocupado.
+                it.State = ItemState.SinCambios;
+                it.Status = "No marcado";
+                continue;
+            }
             var err = CheckName(it.NewName);
             if (err != null)
             {
@@ -464,6 +477,7 @@ internal sealed class CounterTable
         for (int i = 0; i < n; i++)
         {
             var it = items[i];
+            if (!it.Marcado) continue; // el contador se salta los no marcados
             string dir = it.Directory;
             string key = dir + "\\" + (it.IsFolder ? it.Name : Path.GetFileNameWithoutExtension(it.Name));
 
@@ -490,7 +504,7 @@ internal sealed class CounterTable
             perFolder[dir] = pf;
         }
         globalCount = g;
-        for (int i = 0; i < n; i++) folderCount[i] = perFolder[items[i].Directory].count;
+        for (int i = 0; i < n; i++) folderCount[i] = perFolder.TryGetValue(items[i].Directory, out var pf) ? pf.count : 0;
         AutoZeroFill = options.AutoZeroFill;
     }
 
